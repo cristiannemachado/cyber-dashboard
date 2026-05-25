@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+
+<title>Cyber Vulnerability Dashboard</title>
+
+<style>
+body{
+    background:#0a0f1a;
+    color:#f0f4f8;
+    font-family:Arial;
+    padding:40px;
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+.card{
+    background:#111827;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+.empty{
+    color:#8b9ab0;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Cybersecurity Vulnerability Dashboard</h1>
+
+{% for host, ports in report.items() %}
+
+<div class="card">
+
+<h2>{{ host }}</h2>
+
+{% if ports %}
+
+<ul>
+{% for port in ports %}
+<li>Open Port: {{ port }}</li>
+{% endfor %}
+</ul>
+
+{% else %}
+
+<p class="empty">No open monitored ports detected.</p>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
